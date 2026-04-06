@@ -1,0 +1,649 @@
+/* ============================================================
+   BLOG LAYOUT — blog-style.css
+   Student Assignment: Blog Layout Task
+   Structure: Header | Hero | Article Section + Sidebar | Footer
+   ============================================================ */
+
+
+/* ── CSS VARIABLES ──────────────────────────────────────────
+   Central place to store all colors, fonts and sizes.
+   Change a value here and it updates everywhere automatically.
+   ─────────────────────────────────────────────────────────── */
+:root {
+  --bg:           #f5f2eb;         /* warm cream page background */
+  --white:        #ffffff;
+  --dark:         #1a1a2e;         /* near-black for headings */
+  --text:         #3d3d4e;         /* body text color */
+  --muted:        #8a8a9a;         /* lighter muted text */
+  --accent:       #c0392b;         /* bold red accent */
+  --accent-light: #f9eeec;         /* very light red tint */
+  --border:       #e0dbd0;         /* subtle borders */
+  --tag-tech:     #1a6bbd;         /* blue for tech tag */
+  --tag-science:  #2a7d4f;         /* green for science tag */
+  --tag-culture:  #8b5cf6;         /* purple for culture tag */
+  --font-display: 'Cormorant Garamond', serif;  /* elegant serif for headings */
+  --font-body:    'Outfit', sans-serif;          /* clean sans for body */
+  --max-width:    1200px;          /* max page width */
+  --transition:   0.25s ease;
+}
+
+
+/* ── RESET ──────────────────────────────────────────────────
+   Clear browser default styles for consistency across browsers.
+   ─────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Make images and links behave predictably */
+img { display: block; max-width: 100%; }
+a   { color: inherit; text-decoration: none; }
+
+
+/* ── BASE BODY ──────────────────────────────────────────────
+   Set the page font, background color, and text color globally.
+   ─────────────────────────────────────────────────────────── */
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  /* page fades in smoothly on load */
+  animation: pageFade 0.5s ease both;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   HEADER
+   ══════════════════════════════════════════════════════════ */
+
+/* The sticky header bar at the top of the page.
+   position: sticky keeps it visible as you scroll down. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;                    /* sits above all other content */
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+/* Inner wrapper: limits width and uses flexbox to
+   space logo, nav, and search bar across the header. */
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Blog logo / name */
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;             /* prevent wrapping */
+  flex-shrink: 0;
+}
+
+/* Small red dot before the logo text */
+.logo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+/* Navigation: the row of page links */
+.nav {
+  display: flex;
+  gap: 4px;
+  flex: 1;                         /* takes up remaining space */
+}
+
+/* Individual navigation link */
+.nav-link {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: var(--transition);
+}
+
+/* Active and hover states for nav links */
+.nav-link:hover,
+.nav-link.active {
+  color: var(--dark);
+  background: var(--bg);
+}
+
+/* Search box: icon + input side by side */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  flex-shrink: 0;
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text);
+  width: 160px;
+}
+
+.search-icon { font-size: 0.85rem; }
+
+
+/* ══════════════════════════════════════════════════════════
+   HERO SECTION
+   This is the big featured story banner at the top.
+   ══════════════════════════════════════════════════════════ */
+
+.hero {
+  background: var(--dark);         /* dark background for contrast */
+  color: var(--white);
+  padding: 80px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative background texture on the hero */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;                        /* shorthand for top/right/bottom/left: 0 */
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(192,57,43,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(26,107,189,0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* "Featured Story" badge above the hero title */
+.hero-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(192,57,43,0.5);
+  border-radius: 20px;
+  padding: 4px 14px;
+  margin-bottom: 20px;
+  position: relative;              /* sits above the ::before overlay */
+}
+
+/* Large hero headline */
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.4rem); /* scales with screen width */
+  font-weight: 700;
+  line-height: 1.15;
+  max-width: 800px;
+  margin: 0 auto 20px;
+  position: relative;
+}
+
+/* Author / date / read time line */
+.hero-meta {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+/* Small colored dot before author name */
+.author-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Hero excerpt / teaser text */
+.hero-excerpt {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.7);
+  max-width: 580px;
+  margin: 0 auto 32px;
+  position: relative;
+}
+
+/* "Read Article" button */
+.btn-read {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--white);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 4px;
+  transition: var(--transition);
+  position: relative;
+}
+
+.btn-read:hover {
+  background: #a93226;             /* slightly darker red on hover */
+  transform: translateY(-2px);     /* subtle lift effect */
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   CONTENT WRAPPER
+   This is the main two-column layout:
+   left = articles, right = sidebar
+   ══════════════════════════════════════════════════════════ */
+
+.content-wrapper {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: grid;
+  /* Article section takes 2/3, sidebar takes 1/3 */
+  grid-template-columns: 1fr 360px;
+  gap: 40px;
+  align-items: start;              /* sidebar doesn't stretch to match article height */
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   ARTICLE SECTION
+   ══════════════════════════════════════════════════════════ */
+
+/* "Latest Articles" heading above the cards */
+.section-heading {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--dark);
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--dark);
+  display: inline-block;
+}
+
+
+/* ── ARTICLE CARD ──────────────────────────────────────────
+   Each article is a "card" with an image, tag, title,
+   excerpt, and a "read more" link.
+   ─────────────────────────────────────────────────────────── */
+.article-card {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;                /* clips the image inside the rounded corners */
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  transition: var(--transition);
+}
+
+/* Hover: lift card slightly with stronger shadow */
+.article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+}
+
+/* Card image: uses background-image so it fills the area */
+.card-image {
+  height: 240px;
+  background-size: cover;          /* fill the area without stretching */
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Smaller image variant for non-featured cards */
+.card-image.small {
+  height: 180px;
+}
+
+/* Text content inside the card */
+.card-body {
+  padding: 20px 24px 16px;
+}
+
+/* Category tag badge (Technology, Science, etc.) */
+.tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  color: var(--white);
+}
+
+/* Individual tag colors */
+.tag-tech    { background: var(--tag-tech); }
+.tag-science { background: var(--tag-science); }
+.tag-culture { background: var(--tag-culture); }
+
+/* Article title inside the card */
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+/* Article excerpt / summary text */
+.card-excerpt {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+/* Bottom row: date on left, "Read more" on right */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.card-date {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* "Read more →" link */
+.card-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: var(--transition);
+}
+
+.card-link:hover {
+  letter-spacing: 0.03em;          /* subtle letter-spacing on hover */
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   SIDEBAR
+   ══════════════════════════════════════════════════════════ */
+
+/* sidebar sticks to the top as you scroll,
+   so it stays visible while reading articles */
+.sidebar {
+  position: sticky;
+  top: 80px;                       /* 64px header + 16px gap */
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Each sidebar box (About, Trending, Topics, Newsletter) */
+.widget {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+/* Widget heading label */
+.widget-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Text inside a widget */
+.widget-text {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* Trending articles numbered list */
+.trending-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Each trending item: number + link side by side */
+.trending-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+/* The big faded number */
+.trend-num {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--border);            /* very faint — decorative */
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Trending link */
+.trending-list a {
+  color: var(--text);
+  transition: var(--transition);
+}
+
+.trending-list a:hover {
+  color: var(--accent);
+}
+
+/* Topics tag cloud: wrapping flex row of tags */
+.tags-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Each tag in the cloud */
+.cloud-tag {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 12px;
+  transition: var(--transition);
+}
+
+.cloud-tag:hover {
+  background: var(--accent);
+  color: var(--white);
+  border-color: var(--accent);
+}
+
+/* Newsletter widget: slightly tinted background */
+.widget-newsletter {
+  background: var(--accent-light);
+  border-color: rgba(192,57,43,0.15);
+}
+
+/* Email input inside newsletter widget */
+.nl-input {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  outline: none;
+  background: var(--white);
+  color: var(--text);
+}
+
+.nl-input:focus {
+  border-color: var(--accent);
+}
+
+/* Subscribe button */
+.nl-btn {
+  margin-top: 8px;
+  width: 100%;
+  padding: 10px;
+  background: var(--accent);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.nl-btn:hover {
+  background: #a93226;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════════════════════════ */
+
+.site-footer {
+  background: var(--dark);
+  color: rgba(255,255,255,0.7);
+  margin-top: 40px;
+}
+
+/* Four-column footer grid */
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 56px 24px 40px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr; /* brand wider, links equal */
+  gap: 40px;
+}
+
+.footer-brand .footer-logo {
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+/* Tagline below the footer logo */
+.footer-tagline {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.4);
+  font-style: italic;
+}
+
+/* Each footer link column */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Column heading */
+.footer-links h5 {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 4px;
+}
+
+/* Individual footer links */
+.footer-links a {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.65);
+  transition: var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--white);
+}
+
+/* Bottom copyright bar */
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 16px 24px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.3);
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVE DESIGN
+   Adjust layout for tablets and phones
+   ══════════════════════════════════════════════════════════ */
+
+/* Tablet: sidebar moves below articles, becomes full width */
+@media (max-width: 900px) {
+  .content-wrapper {
+    grid-template-columns: 1fr;    /* single column */
+  }
+
+  .sidebar {
+    position: static;              /* no longer sticky on mobile */
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr; /* 2-column footer */
+  }
+}
+
+/* Phone: hide nav links, reduce padding */
+@media (max-width: 600px) {
+  .nav { display: none; }          /* nav hidden on small screens */
+
+  .search-box input { width: 120px; }
+
+  .hero { padding: 48px 20px; }
+
+  .footer-inner {
+    grid-template-columns: 1fr;    /* single-column footer */
+  }
+
+  .content-wrapper {
+    padding: 32px 16px;
+  }
+}

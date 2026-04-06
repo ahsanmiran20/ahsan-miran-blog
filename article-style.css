@@ -1,0 +1,329 @@
+/* ============================================================
+   ARTICLE PAGE — article-style.css
+   Extra styles for the full article reading page.
+   This file works TOGETHER with blog-style.css
+   ============================================================ */
+
+
+/* ── TAG ADDITION ───────────────────────────────────────────
+   New tag color for politics category
+   ─────────────────────────────────────────────────────────── */
+.tag-politics {
+  background: #c0392b;             /* red for politics/conflict topics */
+}
+
+
+/* ── ARTICLE PAGE WRAPPER ───────────────────────────────────
+   Two-column layout: article on left, sidebar on right.
+   Similar to content-wrapper but article takes more space.
+   ─────────────────────────────────────────────────────────── */
+.article-page-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: grid;
+  grid-template-columns: 1fr 320px; /* article wider, sidebar narrower */
+  gap: 48px;
+  align-items: start;
+}
+
+
+/* ── FULL ARTICLE CONTAINER ─────────────────────────────────
+   The main article reading area.
+   ─────────────────────────────────────────────────────────── */
+.full-article {
+  background: var(--white);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+
+/* ── ARTICLE HEADER ─────────────────────────────────────────
+   Top section of the article: tag, title, subtitle, meta, image.
+   ─────────────────────────────────────────────────────────── */
+.article-header {
+  padding: 40px 48px 0;
+}
+
+/* Article main title — large and bold */
+.article-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.15;
+  margin: 16px 0 12px;
+}
+
+/* Subtitle / deck below the main title */
+.article-subtitle {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* Author, date, read time */
+.article-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+/* Hero image inside the article */
+.article-hero-image {
+  margin: 0 -48px;                 /* break out of the padding */
+}
+
+.article-hero-image img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Caption below the hero image */
+.image-caption {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-style: italic;
+  padding: 10px 48px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+
+/* ── ARTICLE BODY ───────────────────────────────────────────
+   The main text content of the article.
+   ─────────────────────────────────────────────────────────── */
+.article-body {
+  padding: 40px 48px 48px;
+}
+
+/* Opening intro paragraph — slightly larger for emphasis */
+.article-intro {
+  font-size: 1.1rem;
+  line-height: 1.85;
+  color: var(--text);
+  font-weight: 400;
+  margin-bottom: 28px;
+}
+
+/* Regular body paragraphs */
+.article-body p {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+/* Section headings inside the article */
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 36px 0 16px;
+  padding-left: 16px;
+  border-left: 3px solid var(--accent); /* red left border accent */
+}
+
+/* Horizontal divider between sections */
+.divider-line {
+  height: 1px;
+  background: var(--border);
+  margin: 32px 0;
+}
+
+/* Pull quote / blockquote for important statements */
+.pull-quote {
+  background: #fff5f5;             /* very light red tint */
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 20px 24px;
+  margin: 28px 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+/* Citation / source below the quote */
+.pull-quote cite {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  font-style: normal;
+  color: var(--muted);
+  font-family: var(--font-body);
+}
+
+/* Bold text inside paragraphs */
+.article-body strong {
+  color: var(--dark);
+  font-weight: 600;
+}
+
+/* Italic/emphasis text */
+.article-body em {
+  color: #c0392b;                  /* red italic for key legal terms */
+  font-style: italic;
+}
+
+/* Sources box at the bottom of the article */
+.sources-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-top: 40px;
+}
+
+.sources-box h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--dark);
+  margin-bottom: 12px;
+}
+
+/* Source list items */
+.sources-box ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sources-box ul li {
+  font-size: 0.82rem;
+  color: var(--muted);
+  padding-left: 16px;
+  position: relative;
+}
+
+/* Small arrow before each source */
+.sources-box ul li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+
+/* ── SIDEBAR EXTRAS ─────────────────────────────────────────
+   Additional sidebar widget styles specific to the article page.
+   ─────────────────────────────────────────────────────────── */
+
+/* Timeline list in sidebar */
+.timeline-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Each timeline item */
+.timeline-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--text);
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.timeline-list li:last-child {
+  border-bottom: none;
+}
+
+/* Year badge in the timeline */
+.tl-year {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.8rem;
+  min-width: 36px;
+  flex-shrink: 0;
+}
+
+/* Grid of key fact cards */
+.fact-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2-column fact grid */
+  gap: 10px;
+}
+
+/* Individual fact card */
+.fact-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+/* The big number on each fact card */
+.fact-num {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+/* The label under the number */
+.fact-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+
+/* ── RESPONSIVE ─────────────────────────────────────────────
+   On tablets and phones, switch to single column.
+   ─────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .article-page-wrapper {
+    grid-template-columns: 1fr;    /* single column on small screens */
+  }
+
+  .article-header {
+    padding: 28px 24px 0;
+  }
+
+  .article-hero-image {
+    margin: 0 -24px;
+  }
+
+  .image-caption {
+    padding: 10px 24px;
+  }
+
+  .article-body {
+    padding: 28px 24px 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .article-title {
+    font-size: 1.6rem;
+  }
+
+  .fact-cards {
+    grid-template-columns: 1fr;   /* stacked on phones */
+  }
+
+  .article-page-wrapper {
+    padding: 24px 16px;
+  }
+}
